@@ -1,32 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Latihan DOM</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
-    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <script defer src="https://use.fontawesome.com/releases/v5.8.1/js/all.js" 
-    integrity="sha384-g5uSoOSBd7KkhAMlnQILrecXvzst9TdC09/VM+pjDTCM+1il8RHz5fKANTFFb+gQ" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Ecommerce</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" 
+        crossorigin="anonymous">
+
+  <!-- Font lucu -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #d5f5d5; /* hijau muda pastel */
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .navbar {
+      border-radius: 15px;
+      background: #b2e6b2 !important;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #2f4f2f !important;
+    }
+
+    .card {
+      border-radius: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0px 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2f4f2f;
+    }
+
+    .card-text {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background-color: #4caf50;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #45a049;
+    }
+
+    .btn-cart {
+      border-radius: 20px;
+      background-color: #6ecf70;
+      border: none;
+      font-weight: bold;
+    }
+
+    .btn-cart:hover {
+      background-color: #57b85a;
+    }
+
+    /* Samakan ukuran gambar */
+    .card-img-top {
+      height: 250px;         /* tinggi seragam */
+      width: 100%;           /* penuhi lebar kartu */
+      object-fit: cover;     /* crop biar proporsional */
+      transition: transform 0.3s;
+    }
+
+    /* Efek zoom pas hover */
+    .card:hover .card-img-top {
+      transform: scale(1.08);
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <nav class="navbar navbar-light bg-light">
-            <a class="navbar-brand">Mini Ecommerce</a>
-            <form class="form-inline" id="formItem">
-                <input class="form-control mr-sm-2" type="search" placeholder="Search"  id="keyword" aria-label="Search">
-                <button class="btn btn-outline-success my-2 my-sm-0" type="submit" id="searchItem">Search</button>
-            </form>
-            <button class="btn btn-primary" id="cart"><i class="fas fa-shopping-cart"></i>(0)</button>
-        </nav>
-        <div class="row">
-            <div class="row col-md-12 mt-2"  id="listBarang" >
-                
-            </div>
+  <div class="container">
+    
+    <nav class="navbar navbar-light mb-3">
+      <a class="navbar-brand">🌸 Mini Ecommerce 🌸</a>
+      <form class="form-inline">
+        <input class="form-control mr-sm-2" type="search" placeholder="Cari produk imut..." aria-label="Search">
+        <button class="btn btn-success my-2 my-sm-0" type="submit">Cari</button>
+      </form>
+      <button class="btn btn-cart"><i class="fas fa-shopping-cart"></i> (0)</button>
+    </nav>
+
+    <div class="row mt-3">
+
+      <!-- Produk 1 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/Love and Deep Space Doll Boneka_ plush Doll _ Boneka Gantungan Kunci cute _ Gantungan Kunci Boneka.jpeg" class="card-img-top" alt="Boneka Imut">
+          <div class="card-body text-center">
+            <h5 class="card-title">✨ Plush Doll Cute ✨</h5>
+            <p class="card-text">Boneka imut untuk hias kamar dan teman tidur yang super lucu~</p>
+            <p class="card-text"><b>Rp 30.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
         </div>
+      </div>
+
+      <!-- Produk 2 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/Quần áo búp bê Cotton 10cm-Dolls có thể thay đổi Ngày Guotang Mùa hè vô tận Tình yêu đẹp trai và không gian sâu sắc Quần áo trẻ em cơ thể bình thường.jpeg" class="card-img-top" alt="Outfit Doll">
+          <div class="card-body text-center">
+            <h5 class="card-title">🌟 Xavier Plush Doll 🌟</h5>
+            <p class="card-text">Plushh xavier, pas buat koleksi eksklusifmu~</p>
+            <p class="card-text"><b>Rp 1.200.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 3 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/skyrus plushies.jpeg" class="card-img-top" alt="Skyrus Plushies">
+          <div class="card-body text-center">
+            <h5 class="card-title">☁️ Skyrus Plushies ☁️</h5>
+            <p class="card-text">Boneka imut tebal & hangat~ temani kamu dengan nyaman 💕</p>
+            <p class="card-text"><b>Rp 279.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 4 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/download (1).jpeg" class="card-img-top" alt="Haikyuu Plush">
+          <div class="card-body text-center">
+            <h5 class="card-title">🏐 Haikyuu Plush Doll 🏐</h5>
+            <p class="card-text">Boneka karakter favoritmu, bahan adem & super nyaman 💚</p>
+            <p class="card-text"><b>Rp 249.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 5 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/⋇╌╍╌╍╌⊰⋆⋅⋇╌╍╌╍╌⊰⋆⋅_                ꒰ ✦ 🎀   ʟᴜᴜᴠsᴏғᴛ! ꒱_            ૮₍ ´𖦹 ˕ ×` ₎ა.jpeg" class="card-img-top" alt="Hello Kitty">
+          <div class="card-body text-center">
+            <h5 class="card-title">🎀 Hello Kitty Plush 🎀</h5>
+            <p class="card-text">Boneka Hello Kitty super lucu, cocok buat hadiah dan koleksi 💝</p>
+            <p class="card-text"><b>Rp 199.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 6 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/Pikachuu.jpeg" class="card-img-top" alt="Pikachu Plush">
+          <div class="card-body text-center">
+            <h5 class="card-title">⚡ Pikachu Plush ⚡</h5>
+            <p class="card-text">Pikachu yang super gemas, temani tidurmu setiap malam~</p>
+            <p class="card-text"><b>Rp 159.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 7 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/download.jpeg" class="card-img-top" alt="Bear Plush">
+          <div class="card-body text-center">
+            <h5 class="card-title">🐻 Teddy Bear Plush 🐻</h5>
+            <p class="card-text">Boneka beruang klasik dengan bulu lembut & nyaman dipeluk 💕</p>
+            <p class="card-text"><b>Rp 220.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 8 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/kuromi pfp sanrio.jpeg" class="card-img-top" alt="Kuromi Plush">
+          <div class="card-body text-center">
+            <h5 class="card-title">💜 Kuromi Plush 💜</h5>
+            <p class="card-text">Boneka Kuromi yang estetik, pas buat hias kamar ala kawaii ✨</p>
+            <p class="card-text"><b>Rp 175.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk 9 -->
+      <div class="col-md-4 mt-3">
+        <div class="card">
+          <img src="gambar/Кролик _Моланг_ в интернет-магазине на Ярмарке Мастеров _ Мягкие игрушки, Ростов-на-Дону - доставка по России_ Товар продан_.jpeg" class="card-img-top" alt="Molang Plush">
+          <div class="card-body text-center">
+            <h5 class="card-title">🐰 Molang Plush 🐰</h5>
+            <p class="card-text">Boneka kelinci imut Molang, bikin suasana kamar jadi manis 🌸</p>
+            <p class="card-text"><b>Rp 185.000</b></p>
+            <a href="#" class="btn btn-primary">💖 Shop Now</a>
+          </div>
+        </div>
+      </div>
+
     </div>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" 
-    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  </div>
+
+  <script src="https://use.fontawesome.com/releases/v5.8.1/js/all.js" 
+          integrity="sha384-g5uSoOSBd7KkhAMlnQILrecXvzst9TdC09/VM+pjDTCM+1il8RHz5fKANTFFb+gQ" 
+          crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" 
+          integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" 
+          crossorigin="anonymous"></script>
 </body>
 </html>
